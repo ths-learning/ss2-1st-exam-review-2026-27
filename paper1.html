@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卷一乙部 DBQ 解卷｜2026-27 高二旅款第一次考試</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="nav"></div>
+<section class="hero">
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">卷一乙部</span>
+      <span class="badge">資料回應題 DBQ（2 題 · 20 分）</span>
+      <span class="badge">結合總筆記章節頁碼</span>
+    </div>
+    <h1>卷一乙部資料回應題（DBQ）解卷</h1>
+    <p id="subInfo"></p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="card">
+    <h2>分題得分概覽</h2>
+    <div id="dbqBars"></div>
+  </div>
+  <div class="q-list" id="qList"></div>
+  <div id="footer"></div>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const { meta, summary, items } = window.EXAM_DATA;
+const dbqItems = items.filter(q => q.type === 'DBQ');
+document.getElementById('nav').innerHTML = THS.renderNav('paper1');
+document.getElementById('subInfo').textContent = `乙部平均：${summary.sections[1].avg} / 20（${summary.sections[1].pct}%）｜應考人數 n = ${summary.nTotal}｜卷一總計平均：${summary.sections[2].avg} / 50（${summary.sections[2].pct}%）`;
+
+document.getElementById('dbqBars').innerHTML = dbqItems.map(q => `
+  <div class="bar-row">
+    <div class="bar-head"><span>${q.id}：${q.topic}</span><span>${q.avgMark} / ${q.maxMark}（${q.pct}%）</span></div>
+    <div class="bar-track"><div class="bar-fill ${THS.levelClass(q.pct)}" style="width:${q.pct}%"></div></div>
+  </div>
+`).join('');
+
+document.getElementById('qList').innerHTML = dbqItems.map(THS.renderQuestionCard).join('');
+document.getElementById('footer').innerHTML = THS.renderFooter(meta);
+</script>
+</body>
+</html>

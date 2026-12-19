@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>總筆記對照溫習清單｜2026-27 高二旅款第一次考試</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="nav"></div>
+<section class="hero">
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">總筆記對照</span>
+      <span class="badge">旅遊與款待科總筆記_16-09-2026.pdf</span>
+      <span class="badge">按得分率排序鎖定必溫章節</span>
+    </div>
+    <h1>總筆記章節與試題表現對照清單</h1>
+    <p>將全卷 47 項考點直接對應校本總筆記章節及頁碼，方便老師備課重教及學生精準溫習。</p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="card">
+    <div class="controls">
+      <button class="chip-btn active" data-mode="all">全部對照</button>
+      <button class="chip-btn danger" data-mode="weak">優先必溫（&lt;50%）</button>
+      <input type="search" id="kwInput" placeholder="搜尋總筆記章節、頁碼或題號...">
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:100px">題號</th>
+          <th style="width:90px">卷別</th>
+          <th>總筆記對應章節與頁碼</th>
+          <th class="num" style="width:110px">得分率</th>
+          <th>核心溫習重點</th>
+        </tr>
+      </thead>
+      <tbody id="noteRows"></tbody>
+    </table>
+  </div>
+  <div id="footer"></div>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const { meta, items } = window.EXAM_DATA;
+document.getElementById('nav').innerHTML = THS.renderNav('notes');
+
+let mode = 'all';
+function render() {
+  const kw = document.getElementById('kwInput').value.trim().toLowerCase();
+  const list = [...items]
+    .sort((a, b) => a.pct - b.pct)
+    .filter(q => {
+      if (mode === 'weak' && q.pct >= 50) return false;
+      if (kw && !`${q.id} ${q.paper} ${q.noteRef} ${q.topic} ${q.revisionTips}`.toLowerCase().includes(kw)) return false;
+      return true;
+    });
+
+  document.getElementById('noteRows').innerHTML = list.map(q => {
+    const cls = THS.levelClass(q.pct);
+    return `
+      <tr>
+        <td><span class="tag id">${q.id}</span></td>
+        <td>${q.section}</td>
+        <td><strong style="color:var(--primary)">${q.noteRef || q.topic}</strong><br><span style="font-size:12px;color:var(--muted)">${q.topic}</span></td>
+        <td class="num"><span class="score-pill ${cls}">${q.pct}%</span></td>
+        <td style="font-size:12.5px">${q.revisionTips}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+document.querySelectorAll('.chip-btn[data-mode]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip-btn[data-mode]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); mode = b.dataset.mode; render();
+}));
+document.getElementById('kwInput').addEventListener('input', render);
+document.getElementById('footer').innerHTML = THS.renderFooter(meta);
+render();
+</script>
+</body>
+</html>

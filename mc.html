@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>甲部 MC 逐題解卷｜2026-27 高二旅款第一次考試</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="nav"></div>
+<section class="hero">
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">卷一甲部</span>
+      <span class="badge">多項選擇題（30 題 · 30 分）</span>
+      <span class="badge">🟢 正解　🔴 最大誘答選項</span>
+    </div>
+    <h1>甲部 MC 逐題檢視與選項分析</h1>
+    <p id="subInfo"></p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="card">
+    <div class="controls">
+      <button class="chip-btn active" data-mod="ALL">全部課題</button>
+      <button class="chip-btn" data-mod="M1">M1 旅遊導論</button>
+      <button class="chip-btn" data-mod="M2">M2 款待導論</button>
+      <button class="chip-btn" data-mod="M3">M3 地理名勝</button>
+      <button class="chip-btn" data-mod="M5">M5 趨勢議題</button>
+      <button class="chip-btn danger" id="lowBtn">只看 &lt;50%</button>
+      <select id="sortSel">
+        <option value="default">排序：預設題號</option>
+        <option value="asc">排序：答對率由低至高</option>
+        <option value="desc">排序：答對率由高至低</option>
+      </select>
+      <input type="search" id="kwInput" placeholder="搜尋題號、關鍵字或總筆記章節...">
+    </div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">目前顯示：<strong id="countLabel">0</strong> 題</div>
+    <div class="q-list" id="qList"></div>
+  </div>
+  <div id="footer"></div>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const { meta, summary, items } = window.EXAM_DATA;
+const mcItems = items.filter(q => q.type === 'MC');
+document.getElementById('nav').innerHTML = THS.renderNav('mc');
+document.getElementById('subInfo').textContent = `全級平均：${summary.sections[0].avg} / 30（${summary.sections[0].pct}%）｜應考人數 n = ${summary.nTotal}｜最低：MC-30 (10.5%)、MC-05 (28.9%)、MC-16 (28.9%)`;
+
+let mod = 'ALL', onlyLow = false;
+function render() {
+  const sort = document.getElementById('sortSel').value;
+  const kw = document.getElementById('kwInput').value.trim().toLowerCase();
+  let list = mcItems.filter(q => {
+    if (mod !== 'ALL' && !q.topic.startsWith(mod)) return false;
+    if (onlyLow && q.pct >= 50) return false;
+    if (kw && !`${q.id} ${q.topic} ${q.prompt} ${q.keyPoints} ${q.commonErrors} ${q.noteRef}`.toLowerCase().includes(kw)) return false;
+    return true;
+  });
+  if (sort === 'asc') list.sort((a, b) => a.pct - b.pct);
+  if (sort === 'desc') list.sort((a, b) => b.pct - a.pct);
+  document.getElementById('countLabel').textContent = list.length;
+  document.getElementById('qList').innerHTML = list.length
+    ? list.map(THS.renderQuestionCard).join('')
+    : '<div style="text-align:center;color:var(--muted);padding:28px">找不到符合條件的 MC 題目。</div>';
+}
+document.querySelectorAll('.chip-btn[data-mod]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip-btn[data-mod]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); mod = b.dataset.mod; render();
+}));
+document.getElementById('lowBtn').addEventListener('click', e => {
+  onlyLow = !onlyLow; e.currentTarget.classList.toggle('active', onlyLow); render();
+});
+document.getElementById('sortSel').addEventListener('change', render);
+document.getElementById('kwInput').addEventListener('input', render);
+document.getElementById('footer').innerHTML = THS.renderFooter(meta);
+render();
+</script>
+</body>
+</html>
