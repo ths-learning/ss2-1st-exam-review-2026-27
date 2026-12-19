@@ -62,15 +62,8 @@
   </div>
 
   <section class="card">
-    <h2>全卷得分率最低 Top 3（優先講解）</h2>
+    <h2>✈ 全卷得分率最低 Top 3（優先講解）</h2>
     <div class="alert-grid" id="weakGrid"></div>
-  </section>
-
-  <section class="card">
-    <h2>需人工核對項目 &amp; 資料來源</h2>
-    <ul class="note-list" id="manualNotes"></ul>
-    <h3 style="font-size:13.5px;margin:14px 0 6px;color:var(--muted)">📂 實際讀取檔案</h3>
-    <ul class="note-list" id="sourceList"></ul>
   </section>
 
   <div id="footer"></div>
@@ -134,8 +127,6 @@ document.getElementById('weakGrid').innerHTML = top3.map((q, i) => `
   </div>
 `).join('');
 
-document.getElementById('manualNotes').innerHTML = meta.manualCheckNotes.map(n => `<li>${n}</li>`).join('');
-document.getElementById('sourceList').innerHTML = meta.dataSources.map(s => `<li><code>${s}</code></li>`).join('');
 document.getElementById('footer').innerHTML = THS.renderFooter(meta);
 </script>
 </body>

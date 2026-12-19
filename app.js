@@ -16,7 +16,7 @@ window.THS = (function () {
     return `
       <header class="topbar">
         <div class="topbar-inner">
-          <a class="brand" href="index.html"><span class="brand-dot"></span>2026-27 高二旅款 第一次考試解卷</a>
+          <a class="brand" href="index.html"><span class="brand-dot">✈</span>THS VOYAGE · 2026-27 解卷</a>
           <nav class="nav-tabs">
             ${tabs.map(t => `<a class="nav-tab ${t.id === activePage ? 'active' : ''}" href="${t.href}">${t.label}</a>`).join('')}
           </nav>
