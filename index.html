@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-2027 高二旅遊與款待科 第一次考試｜互動解卷報告</title>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #182230;
+  --muted: #5b6b82;
+  --border: #e2e8f0;
+  --primary: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --teal: #0f766e;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --purple: #6d28d9;
+  --shadow: 0 10px 30px rgba(15, 23, 42, .06);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+  color: #fff;
+  padding: 40px 20px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.14), transparent 70%);
+  top: -120px; right: -80px;
+  pointer-events: none;
+}
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600;
+  background: rgba(255,255,255,.16); color: #fff; backdrop-filter: blur(4px);
+}
+.hero h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); letter-spacing: .5px; }
+.hero p { margin: 0; color: rgba(255,255,255,.86); font-size: 14px; }
+.nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.nav-pills a {
+  text-decoration: none; color: #fff; font-size: 13px; font-weight: 600;
+  padding: 7px 14px; border-radius: 10px;
+  background: rgba(255,255,255,.14); transition: .2s;
+}
+.nav-pills a:hover { background: rgba(255,255,255,.26); transform: translateY(-1px); }
+
+main { margin-top: -28px; padding-bottom: 64px; position: relative; z-index: 2; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px; margin-bottom: 22px;
+}
+.kpi {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform .2s ease;
+}
+.kpi:hover { transform: translateY(-2px); }
+.kpi .label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.kpi .val { font-size: 28px; font-weight: 800; margin: 4px 0 2px; color: var(--text); }
+.kpi .sub { font-size: 12px; color: var(--muted); }
+.kpi.accent-blue .val { color: var(--primary); }
+.kpi.accent-green .val { color: var(--green); }
+.kpi.accent-amber .val { color: var(--amber); }
+.kpi.accent-red .val { color: var(--red); }
+
+.card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 22px; box-shadow: var(--shadow);
+  border: 1px solid var(--border); margin-bottom: 20px;
+}
+.card h2 {
+  margin: 0 0 14px; font-size: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+
+/* Horizontal progress bars */
+.bar-row { margin-bottom: 12px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; font-weight: 600; }
+.bar-track { height: 12px; background: #e8edf5; border-radius: 999px; overflow: hidden; }
+.bar-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #0d9488);
+  width: 0; transition: width .8s cubic-bezier(.22,1,.36,1);
+}
+.bar-fill.warn { background: linear-gradient(90deg, #f59e0b, #ea580c); }
+.bar-fill.low { background: linear-gradient(90deg, #ef4444, #b91c1c); }
+.bar-fill.good { background: linear-gradient(90deg, #10b981, #047857); }
+
+/* Vertical histogram */
+.hist { display: flex; align-items: flex-end; gap: 10px; height: 180px; padding-top: 20px; }
+.hist-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+.hist-bar {
+  width: 100%; max-width: 48px; border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+  transition: height .8s cubic-bezier(.22,1,.36,1);
+  min-height: 2px;
+}
+.hist-bar.grade { background: linear-gradient(180deg, #14b8a6, #0f766e); }
+.hist-num { font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+.hist-lbl { font-size: 11.5px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+/* Group table */
+table.compare { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.compare th, table.compare td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: center;
+}
+table.compare th { background: var(--surface-2); font-weight: 700; color: var(--muted); }
+table.compare td:first-child, table.compare th:first-child { text-align: left; }
+
+/* Weakest Top 3 */
+.alert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.alert-card {
+  border-radius: 14px; padding: 16px;
+  background: var(--red-soft); border: 1px solid #fecaca;
+}
+.alert-card .qid { font-weight: 800; color: var(--red); font-size: 15px; }
+.alert-card .rate { font-size: 24px; font-weight: 800; color: #991b1b; margin: 2px 0 6px; }
+.alert-card .desc { font-size: 13px; color: #450a0a; }
+
+/* Controls */
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  padding: 14px; border-radius: 14px; background: var(--surface-2);
+  border: 1px solid var(--border); margin-bottom: 16px;
+}
+.controls select, .controls input[type="search"] {
+  padding: 8px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
+  font-size: 13px; background: #fff; font-family: inherit;
+}
+.controls input[type="search"] { flex: 1; min-width: 180px; }
+.chip-btn {
+  border: 1px solid #cbd5e1; background: #fff; color: var(--text);
+  padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: .15s; font-family: inherit;
+}
+.chip-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.chip-btn.danger.active { background: var(--red); border-color: var(--red); }
+
+/* Question cards */
+.q-list { display: grid; gap: 14px; }
+.q-card {
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 18px; background: #fff;
+  transition: box-shadow .2s, border-color .2s;
+}
+.q-card:hover { box-shadow: 0 8px 20px rgba(15,23,42,.06); border-color: #cbd5e1; }
+.q-top {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: center; gap: 10px; margin-bottom: 8px;
+}
+.q-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tag {
+  font-size: 11.5px; font-weight: 700; padding: 3px 9px;
+  border-radius: 999px; background: #eef2f7; color: #334155;
+}
+.tag.id { background: #1e293b; color: #fff; }
+.tag.mc { background: #dbeafe; color: #1d4ed8; }
+.tag.dbq { background: #ccfbf1; color: #0f766e; }
+.tag.essay { background: #ede9fe; color: #6d28d9; }
+.tag.po { background: #fef3c7; color: #92400e; }
+.tag.topic { background: #f1f5f9; color: #475569; font-weight: 600; }
+
+.score-pill {
+  font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+}
+.score-pill.good { background: var(--green-soft); color: var(--green); }
+.score-pill.warn { background: var(--amber-soft); color: var(--amber); }
+.score-pill.low { background: var(--red-soft); color: var(--red); }
+
+.q-prompt { font-size: 14.5px; font-weight: 600; margin: 6px 0 10px; color: var(--text); }
+
+/* MC option bars */
+.opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 16px; margin: 10px 0 12px; }
+@media (max-width: 680px) { .opt-grid { grid-template-columns: 1fr; } }
+.opt-item {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 10px; font-size: 12.5px;
+}
+.opt-item.correct { background: var(--green-soft); border-color: #6ee7b7; }
+.opt-item.distractor { background: var(--red-soft); border-color: #fca5a5; }
+.opt-line { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 4px; font-weight: 600; }
+.opt-bar-bg { height: 7px; border-radius: 999px; background: rgba(15,23,42,.08); overflow: hidden; }
+.opt-bar-fg { height: 100%; border-radius: 999px; background: #94a3b8; }
+.opt-item.correct .opt-bar-fg { background: var(--green); }
+.opt-item.distractor .opt-bar-fg { background: var(--red); }
+.opt-flag { font-size: 11px; font-weight: 800; margin-left: 4px; }
+.opt-item.correct .opt-flag { color: var(--green); }
+.opt-item.distractor .opt-flag { color: var(--red); }
+
+.q-detail {
+  background: #f8fafc; border-left: 4px solid #cbd5e1;
+  border-radius: 8px; padding: 10px 12px; font-size: 13px; display: grid; gap: 6px;
+}
+.q-detail strong { color: #0f172a; }
+.q-detail .tip { color: #0f766e; }
+
+.note-list { margin: 0; padding-left: 20px; font-size: 13px; color: #334155; }
+.note-list li { margin-bottom: 6px; }
+.footer {
+  text-align: center; font-size: 12px; color: var(--muted);
+  padding: 20px 0 0; border-top: 1px solid var(--border);
+}
+.fade-in { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+.fade-in.show { opacity: 1; transform: translateY(0); }
+@media print {
+  .controls, .nav-pills { display: none !important; }
+  .hero { padding: 20px; }
+  .card, .q-card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">港澳信義會慕德中學</span>
+      <span class="badge">高中二級 · 旅遊與款待科</span>
+      <span class="badge">匿名統計 · 離線可用</span>
+    </div>
+    <h1 id="pageTitle">2026-2027 第一次考試｜互動解卷報告</h1>
+    <p id="pageSub">載入中...</p>
+    <nav class="nav-pills">
+      <a href="#overview">總覽儀表板</a>
+      <a href="#weakest">最弱題目預警</a>
+      <a href="#questions">逐題檢視與診斷</a>
+      <a href="#checks">人工核對與來源</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="overview">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="two-col">
+      <div class="card fade-in">
+        <h2>各部分得分率對比</h2>
+        <div id="sectionBars"></div>
+        <h2 style="margin-top:22px">X2 vs X3 組別表現</h2>
+        <table class="compare" id="groupTable"></table>
+      </div>
+
+      <div class="card fade-in">
+        <h2>總分分數段分佈（%）</h2>
+        <div class="hist" id="bandHist"></div>
+        <h2 style="margin-top:20px">預測等級分佈（U – 5**）</h2>
+        <div class="hist" id="gradeHist" style="height:150px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="weakest" class="card fade-in">
+    <h2>全卷得分率最低 Top 3（優先講解）</h2>
+    <div class="alert-grid" id="weakGrid"></div>
+  </section>
+
+  <section id="questions" class="card fade-in">
+    <h2 style="justify-content:space-between;flex-wrap:wrap">
+      <span>逐題檢視與診斷（共 <span id="shownCount">0</span> 項）</span>
+      <span style="font-size:12px;font-weight:500;color:var(--muted)">🟢 正確答案　🔴 最大誘答選項 (Distractor)</span>
+    </h2>
+
+    <div class="controls">
+      <button class="chip-btn active" data-type="ALL">全部</button>
+      <button class="chip-btn" data-type="MC">甲部 MC</button>
+      <button class="chip-btn" data-type="DBQ">乙部 DBQ</button>
+      <button class="chip-btn" data-type="Essay">卷二論述題</button>
+      <button class="chip-btn" data-type="PO">表達組織 PO</button>
+      <button class="chip-btn danger" id="onlyLowBtn">只看 &lt;50%</button>
+      <select id="sortSelect">
+        <option value="default">排序：預設題號</option>
+        <option value="asc">排序：得分率由低至高</option>
+        <option value="desc">排序：得分率由高至低</option>
+      </select>
+      <input type="search" id="searchInput" placeholder="搜尋題號、課題或關鍵字...">
+    </div>
+
+    <div class="q-list" id="qList"></div>
+  </section>
+
+  <section id="checks" class="card fade-in">
+    <h2>需人工核對項目 &amp; 資料來源</h2>
+    <h3 style="font-size:14px;margin:8px 0 6px;color:var(--amber)">⚠ 需人工核對</h3>
+    <ul class="note-list" id="manualNotes"></ul>
+    <h3 style="font-size:14px;margin:16px 0 6px;color:var(--muted)">📂 實際讀取檔案清單</h3>
+    <ul class="note-list" id="sourceList"></ul>
+  </section>
+
+  <div class="footer" id="privacyFooter"></div>
+</main>
+
+<script id="examData" type="application/json">
+{
+  "meta": {
+    "title": "2026-2027 高中二級旅遊與款待科 第一次考試 解卷分析",
+    "school": "港澳信義會慕德中學",
+    "examDate": "2026-12-14",
+    "privacyNote": "只呈現全級與組別（X2/X3）匿名統計數據，不包含任何學生個人姓名、班號或學號。",
+    "dataSources": [
+      "9 Marks/26-27/2026-2027 THS SS2 1st exam.xlsx",
+      "5 Question Bank/4 QM/3 Exam/2026-27/SS2/Marks.xlsx",
+      "5 Question Bank/4 QM/3 Exam/2026-27/SS2/MC.xlsx",
+      "5 Question Bank/4 QM/3 Exam/2026-27/SS2/26-27 SS2 THS Final Exam Paper 1.docx（內文為第一次考試）",
+      "5 Question Bank/4 QM/3 Exam/2026-27/SS2/26-27 SS2 THS Final Exam Paper 1 marking.docx（內文為第一次考試）",
+      "5 Question Bank/4 QM/3 Exam/2026-27/SS2/26-27 SS2 THS Final Exam Paper 2.docx（內文為第一次考試）",
+      "5 Question Bank/4 QM/3 Exam/2026-27/SS2/26-27 SS2 THS Final Exam Paper 2 marking.docx（內文為第一次考試）"
+    ],
+    "manualCheckNotes": [
+      "檔案命名不一致：Paper 1/2 試卷及評卷參考檔名標示為「Final Exam」，但內文標題均為「2026至2027年度第一次考試」。",
+      "全級平均分差異：本報告按 38 名有總分記錄的學生重新計算為 49.45%；原 Excel 第 41 列公式顯示 48.80%（X3 列顯示 46.53%，疑因公式漏算 2 名學生，建議核對原表平均公式範圍）。",
+      "卷一乙部（DBQ）平均分微差：主成績表 DBQ 欄平均 10.39/20（52.0%），而 Marks.xlsx 之 P1Q1+P1Q2 平均合計 10.10/20（Q1: 5.21, Q2: 4.89），建議核對個別覆核分或輸入同步。",
+      "卷二 Q4a/Q4b 選答人數不一致：成績表顯示 Q4a 有 26 人作答、Q4b 有 27 人作答、Q4PO 有 26 人（可能 1 人未填寫 PO/Q4a 或漏錄）。"
+    ]
+  },
+  "summary": {
+    "nTotal": 38,
+    "avgTotal": 49.45,
+    "maxTotal": 73.57,
+    "minTotal": 10.80,
+    "passRate40": 73.7,
+    "passRate30": 94.7,
+    "grade2PlusRate": 94.7,
+    "sections": [
+      { "name": "卷一甲部（MC）", "short": "MC", "avg": 19.89, "max": 30, "pct": 66.3 },
+      { "name": "卷一乙部（DBQ）", "short": "DBQ", "avg": 10.39, "max": 20, "pct": 52.0 },
+      { "name": "卷一總計", "short": "P1", "avg": 30.29, "max": 50, "pct": 60.6 },
+      { "name": "卷二（論述題）", "short": "P2", "avg": 24.21, "max": 60, "pct": 40.4 }
+    ],
+    "groups": [
+      { "name": "X2", "n": 19, "avgTotal": 50.82, "maxTotal": 71.78, "minTotal": 26.25, "mcPct": 67.7, "dbqPct": 51.3, "p2Pct": 42.4 },
+      { "name": "X3", "n": 19, "avgTotal": 48.08, "maxTotal": 73.57, "minTotal": 10.80, "mcPct": 64.9, "dbqPct": 52.7, "p2Pct": 38.3 }
+    ],
+    "bands": [
+      { "label": "<25", "count": 1 },
+      { "label": "25-29", "count": 1 },
+      { "label": "30-39", "count": 8 },
+      { "label": "40-49", "count": 10 },
+      { "label": "50-59", "count": 8 },
+      { "label": "60-69", "count": 6 },
+      { "label": "70+", "count": 4 }
+    ],
+    "grades": [
+      { "label": "U", "count": 1 },
+      { "label": "1", "count": 1 },
+      { "label": "2", "count": 12 },
+      { "label": "3", "count": 12 },
+      { "label": "4", "count": 4 },
+      { "label": "5", "count": 7 },
+      { "label": "5*", "count": 1 },
+      { "label": "5**", "count": 0 }
+    ]
+  },
+  "items": [
+    {
+      "id": "MC-01", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M1 旅客定義",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.71, "pct": 71.1, "pbis": 0.228,
+      "prompt": "根據 UNWTO 定義，哪一位人士不屬於「旅客」範疇？",
+      "answer": "B",
+      "keyPoints": "獲聘在港工作兩年並賺取薪酬者屬居民/勞工，非 UNWTO 定義下的旅客。",
+      "options": { "A": "深圳一日商務客", "B": "美國來港工作兩年工程師", "C": "英國來港探親兩星期", "D": "郵輪登岸半天遊客" },
+      "counts": { "A": 5, "B": 27, "C": 0, "D": 6, "Blank": 0 },
+      "topDistractor": "D", "topDistractorCount": 6,
+      "commonErrors": "部分學生誤把「不過夜」的郵輪登岸客排除在旅客之外（其實屬「一日遊旅客」）。",
+      "revisionTips": "重溫 M1「旅客分類：過夜遊客 vs 一日遊旅客（含郵輪登岸客）」，以及排除條件（就業賺薪）。"
+    },
+    {
+      "id": "MC-02", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M1 旅客流量形式",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.47, "pct": 47.4, "pbis": 0.295,
+      "prompt": "影響旅客流量形式的「微觀因素」包括哪些？（複合選項）",
+      "answer": "B",
+      "keyPoints": "(1) 匯率及生活指數差異、(4) 社交媒體旅遊潮流屬微觀因素；(2) 樞紐航線、(3) 天然資源屬宏觀/目的地條件。",
+      "options": { "A": "只有(1)及(3)", "B": "只有(1)及(4)", "C": "只有(2)及(3)", "D": "只有(2)及(4)" },
+      "counts": { "A": 4, "B": 18, "C": 5, "D": 10, "Blank": 1 },
+      "topDistractor": "D", "topDistractorCount": 10,
+      "commonErrors": "近四分一學生混淆「微觀因素」（個人/經濟/潮流）與「交通樞紐/地理位置」。",
+      "revisionTips": "以對照表整理旅客流量形式的「宏觀 vs 微觀因素」。"
+    },
+    {
+      "id": "MC-03", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M1 巴特勒 TALC",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.82, "pct": 81.6, "pbis": 0.344,
+      "prompt": "旅客人數達最高點且當地人開始產生敵對感覺，屬巴特勒生命週期哪階段？",
+      "answer": "D",
+      "keyPoints": "停滯階段（Stagnation）：旅客量見頂、依賴重遊客、社會環境壓力浮現。",
+      "options": { "A": "發掘階段", "B": "發展階段", "C": "鞏固階段", "D": "停滯階段" },
+      "counts": { "A": 0, "B": 0, "C": 7, "D": 31, "Blank": 0 },
+      "topDistractor": "C", "topDistractorCount": 7,
+      "commonErrors": "少數學生將「鞏固」與「停滯」特徵混淆。",
+      "revisionTips": "熟記 TALC 六階段的關鍵字（人數走勢、居民態度、環境負荷）。"
+    },
+    {
+      "id": "MC-04", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M1 丹因推拉理論",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.92, "pct": 92.1, "pbis": -0.010,
+      "prompt": "根據丹因的推拉理論，哪些屬於「推動因素」？（複合選項）",
+      "answer": "A",
+      "keyPoints": "(1) 逃避城市壓力、(3) 滿足好奇心皆源於旅客內在需求。",
+      "options": { "A": "只有(1)及(3)", "B": "只有(1)及(4)", "C": "只有(2)及(3)", "D": "只有(2)及(4)" },
+      "counts": { "A": 35, "B": 0, "C": 0, "D": 3, "Blank": 0 },
+      "topDistractor": "D", "topDistractorCount": 3,
+      "commonErrors": "掌握極佳，僅 3 人誤選。",
+      "revisionTips": "維持優勢：推力=內在動機，拉力=目的地吸引力。"
+    },
+    {
+      "id": "MC-05", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M1 香港旅遊管治機構",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.29, "pct": 28.9, "pbis": null,
+      "prompt": "負責制定長遠旅遊業發展政策及統籌大型旅遊基建項目的政府部門/機構是？",
+      "answer": "B",
+      "keyPoints": "旅遊事務署（TC）屬政府部門，負責政策制定及基建統籌；旅發局（HKTB）主要負責宣傳推廣。",
+      "options": { "A": "香港旅遊發展局", "B": "旅遊事務署", "C": "旅遊業監管局", "D": "投資推廣署" },
+      "counts": { "A": 23, "B": 11, "C": 4, "D": 0, "Blank": 0 },
+      "topDistractor": "A", "topDistractorCount": 23,
+      "commonErrors": "高達 60.5% 學生（23/38）誤選「香港旅遊發展局」，混淆了「政策/基建」與「宣傳推廣」的職能。",
+      "revisionTips": "重點釐清香港三大旅遊機構：旅遊事務署（政策/基建）、旅發局（推廣）、旅監局（規管發牌）。"
+    },
+    {
+      "id": "MC-06", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M1 交通運輸",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.95, "pct": 94.7, "pbis": null,
+      "prompt": "就各類交通運輸工具的特性而言，哪一項描述最為準確？",
+      "answer": "C",
+      "keyPoints": "航空運輸碳排放較高，但具跨洲際長途旅行的絕對優勢。",
+      "options": { "A": "鐵路載客最低最靈活", "B": "郵輪主攻最短高效接駁", "C": "航空高碳排但具跨洲際優勢", "D": "旅遊巴可達度最低最貴" },
+      "counts": { "A": 0, "B": 1, "C": 36, "D": 1, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 1,
+      "commonErrors": "掌握極佳（94.7% 答對）。",
+      "revisionTips": "無需特別補強。"
+    },
+    {
+      "id": "MC-07", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M1 航空業",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.79, "pct": 78.9, "pbis": null,
+      "prompt": "傳統航空公司與低成本航空（LCC）的營運特徵描述正確？（複合選項）",
+      "answer": "A",
+      "keyPoints": "(1) 傳統航空包行李及餐飲；(2) LCC 採單一機型降低維修與培訓成本。",
+      "options": { "A": "只有(1)及(2)", "B": "只有(1)及(4)", "C": "只有(2)及(3)", "D": "只有(3)及(4)" },
+      "counts": { "A": 30, "B": 4, "C": 2, "D": 2, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 4,
+      "commonErrors": "整體理想，少數誤以為傳統航空只用偏遠二線機場。",
+      "revisionTips": "複習 FSC vs LCC 商業模式比較。"
+    },
+    {
+      "id": "MC-08", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M2 酒店計價方式",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.71, "pct": 71.1, "pbis": null,
+      "prompt": "房價包含客房住宿、早餐及晚餐，屬哪種計價方式？",
+      "answer": "C",
+      "keyPoints": "修正美式計價（MAP）= 住宿 + 早餐 + 一頓正餐（通常晚餐）。",
+      "options": { "A": "歐陸式計價(EP)", "B": "歐陸早餐式計價(CP)", "C": "修正美式計價(MAP)", "D": "美式計價(AP)" },
+      "counts": { "A": 4, "B": 2, "C": 27, "D": 5, "Blank": 0 },
+      "topDistractor": "D", "topDistractorCount": 5,
+      "commonErrors": "部分學生混淆 MAP（兩餐）與 AP（三餐）。",
+      "revisionTips": "記憶口訣：EP(0餐)、CP(早餐)、MAP(早+晚)、AP(早+午+晚)。"
+    },
+    {
+      "id": "MC-09", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M2 酒店計價方式",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.58, "pct": 57.9, "pbis": null,
+      "prompt": "「全美式計價」(AP) 通常應用於哪類住宿設施？",
+      "answer": "B",
+      "keyPoints": "AP 包三餐，最常見於遠離市區、周邊缺乏餐廳的全包式度假村。",
+      "options": { "A": "市中心商務酒店", "B": "遠離市區全包式度假村", "C": "青年旅舍", "D": "機場轉機酒店" },
+      "counts": { "A": 14, "B": 22, "C": 0, "D": 2, "Blank": 0 },
+      "topDistractor": "A", "topDistractorCount": 14,
+      "commonErrors": "36.8% 學生（14/38）誤選「市中心商務酒店」，未思考商務客多在外用膳且市中心選擇多。",
+      "revisionTips": "結合住宿類型與旅客消費情境去推斷計價方式。"
+    },
+    {
+      "id": "MC-10", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M2 酒店表現指標",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.95, "pct": 94.7, "pbis": null,
+      "prompt": "售出 600 間房、總收入 $900,000，當日 ADR 是多少？",
+      "answer": "C",
+      "keyPoints": "ADR = 客房總收入 ÷ 已售出客房數 = 900,000 ÷ 600 = $1,500。",
+      "options": { "A": "$1,000", "B": "$1,200", "C": "$1,500", "D": "$1,800" },
+      "counts": { "A": 0, "B": 1, "C": 36, "D": 1, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 1,
+      "commonErrors": "運算準確率極高（94.7%）。",
+      "revisionTips": "持續留意 ADR 與 RevPAR 公式差異。"
+    },
+    {
+      "id": "MC-11", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M2 客房狀態代碼",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.53, "pct": 52.6, "pbis": null,
+      "prompt": "客房狀態標記為 OOO（Out of Order），對酒店入住率計算有何影響？",
+      "answer": "B",
+      "keyPoints": "OOO 房間暫不出售，須從「可銷售客房總數（分母）」扣除。",
+      "options": { "A": "增加可銷售客房總數", "B": "從可銷售總數扣除，分母減少", "C": "當作已售出客房", "D": "沒有任何影響" },
+      "counts": { "A": 1, "B": 20, "C": 8, "D": 9, "Blank": 0 },
+      "topDistractor": "D", "topDistractorCount": 9,
+      "commonErrors": "共 17 人誤以為「無影響」或「當已售出」，對 OOO 與 OOI（Out of Inventory）定義不清。",
+      "revisionTips": "重溫前堂部客房狀態代碼及對入住率分母的影響。"
+    },
+    {
+      "id": "MC-12", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M2 酒店部門架構",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.95, "pct": 94.7, "pbis": null,
+      "prompt": "哪些部門屬於酒店的「前線部門」？（複合選項）",
+      "answer": "A",
+      "keyPoints": "(1) 禮賓部與 (3) 前堂部直接接觸顧客，屬前線部門。",
+      "options": { "A": "只有(1)及(3)", "B": "只有(1)及(4)", "C": "只有(2)及(3)", "D": "只有(2)及(4)" },
+      "counts": { "A": 36, "B": 2, "C": 0, "D": 0, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 2,
+      "commonErrors": "表現極佳（94.7%）。",
+      "revisionTips": "保持清晰區分前線（Front of House）與後勤（Back of House）。"
+    },
+    {
+      "id": "MC-13", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M2 禮賓部職責",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.63, "pct": 63.2, "pbis": null,
+      "prompt": "以下哪項不是禮賓部的日常工作？",
+      "answer": "C",
+      "keyPoints": "辦理退房及結算賬單屬「前堂/接待部（收銀）」職責。",
+      "options": { "A": "預訂機票或本地遊", "B": "搬運及存放行李", "C": "辦理退房及結算賬單", "D": "提供景點資訊" },
+      "counts": { "A": 9, "B": 2, "C": 24, "D": 3, "Blank": 0 },
+      "topDistractor": "A", "topDistractorCount": 9,
+      "commonErrors": "23.7% 學生誤選「預訂機票或本地遊」，忽略這是禮賓部常見的賓客支援服務。",
+      "revisionTips": "細分前堂部各分支（接待、預訂、收銀、禮賓）的職責邊界。"
+    },
+    {
+      "id": "MC-14", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M2 住宿設施類型",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.89, "pct": 89.5, "pbis": null,
+      "prompt": "哪項設施多數「長期住宅式酒店」配備，但一般商務酒店不一定提供？",
+      "answer": "B",
+      "keyPoints": "房內廚房方便長住客人自煮。",
+      "options": { "A": "健身室", "B": "房內廚房", "C": "泳池", "D": "24小時保安系統" },
+      "counts": { "A": 2, "B": 34, "C": 2, "D": 0, "Blank": 0 },
+      "topDistractor": "A", "topDistractorCount": 2,
+      "commonErrors": "掌握甚佳（89.5%）。",
+      "revisionTips": "無需特別補強。"
+    },
+    {
+      "id": "MC-15", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M2 客房用品與收費",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.89, "pct": 89.5, "pbis": null,
+      "prompt": "哪些通常不是香港酒店客房內的「免費」項目？（複合選項）",
+      "answer": "D",
+      "keyPoints": "(1) 迷你吧香檳及 (4) 洗衣乾衣服務屬額外收費項目。",
+      "options": { "A": "只有(1)及(2)", "B": "只有(2)及(3)", "C": "只有(3)及(4)", "D": "只有(1)及(4)" },
+      "counts": { "A": 3, "B": 1, "C": 0, "D": 34, "Blank": 0 },
+      "topDistractor": "A", "topDistractorCount": 3,
+      "commonErrors": "掌握甚佳（89.5%）。",
+      "revisionTips": "留意走塑條例後樽裝水與洗漱用品的最新規定亦可作延伸。"
+    },
+    {
+      "id": "MC-16", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M2 香港著名酒店特色",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.29, "pct": 28.9, "pbis": null,
+      "prompt": "哪間五星級酒店設有私人直升機停機坪方便快速往返機場？",
+      "answer": "C",
+      "keyPoints": "香港半島酒店頂樓設有標誌性的雙停機坪。",
+      "options": { "A": "富豪機場酒店", "B": "香港四季酒店", "C": "香港半島酒店", "D": "挪亞方舟度假酒店" },
+      "counts": { "A": 24, "B": 2, "C": 11, "D": 1, "Blank": 0 },
+      "topDistractor": "A", "topDistractorCount": 24,
+      "commonErrors": "高達 63.2% 學生（24/38）見「機場」字眼便直覺誤選「富豪機場酒店」，忽略題目是「快速往返機場」的頂級豪華酒店設施。",
+      "revisionTips": "訓練審題關鍵字（「往返」而非「位於」），並補充本地代表性五星級酒店特色。"
+    },
+    {
+      "id": "MC-17", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M3 國際日期變更線",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.68, "pct": 68.4, "pbis": null,
+      "prompt": "由東京向東跨越國際日期變更線飛往夏威夷，日期應如何調整？",
+      "answer": "B",
+      "keyPoints": "由西向東跨越國際日期變更線，日期「減少一天」（重複同一天）。",
+      "options": { "A": "增加一天", "B": "減少一天", "C": "增加12小時", "D": "日期保持不變" },
+      "counts": { "A": 2, "B": 26, "C": 4, "D": 6, "Blank": 0 },
+      "topDistractor": "D", "topDistractorCount": 6,
+      "commonErrors": "約三成學生忘記「向東減一日」規則。",
+      "revisionTips": "重溫《時區、時差、飛行時間》筆記：東減西加。"
+    },
+    {
+      "id": "MC-18", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M3 時差與抵達時間",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.66, "pct": 65.8, "pbis": null,
+      "prompt": "洛杉磯(GMT-8)上午9:00起飛，飛6小時至紐約(GMT-5)，抵達當地時間？",
+      "answer": "C",
+      "keyPoints": "09:00 + 6小時飛行 = 15:00（LA時間）；紐約比LA快3小時（-5 - (-8) = +3），故抵達為 18:00（下午 6:00）。",
+      "options": { "A": "下午3:00", "B": "下午12:00", "C": "下午6:00", "D": "晚上9:00" },
+      "counts": { "A": 0, "B": 12, "C": 25, "D": 1, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 12,
+      "commonErrors": "31.6% 學生（12/38）把時差方向減錯（15:00 − 3h = 12:00），誤當向西減時。",
+      "revisionTips": "操練時差計算步驟：先算時差（紐約在東→較快 +3h），再加飛行時間。"
+    },
+    {
+      "id": "MC-19", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M3 航線與地理災害",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.63, "pct": 63.2, "pbis": null,
+      "prompt": "冰島火山爆發關閉北歐及北大西洋空域，哪兩條香港出發直航最受影響？（複合選項）",
+      "answer": "A",
+      "keyPoints": "(1) 雷克雅未克即在冰島；(2) 香港往紐約（極地航線）亦鄰近北歐/北大西洋空域。",
+      "options": { "A": "只有(1)及(2)", "B": "只有(1)及(3)", "C": "只有(2)及(4)", "D": "只有(3)及(4)" },
+      "counts": { "A": 24, "B": 7, "C": 3, "D": 4, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 7,
+      "commonErrors": "部分學生對地球儀上的大圓/極地航線及悉尼方位不熟。",
+      "revisionTips": "配合世界地圖筆記重溫主要洲際航線位置。"
+    },
+    {
+      "id": "MC-20", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M3 澳洲自然景觀",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.37, "pct": 36.8, "pbis": null,
+      "prompt": "下列哪一種自然景觀不會在澳洲任何地方見到？",
+      "answer": "C",
+      "keyPoints": "澳洲有大堡礁（珊瑚礁）、紅土沙漠及熱帶雨林；峽灣冰川景觀屬新西蘭/北歐特色。",
+      "options": { "A": "珊瑚礁景觀", "B": "沙漠景觀", "C": "峽灣冰川景觀", "D": "熱帶雨林景觀" },
+      "counts": { "A": 0, "B": 21, "C": 14, "D": 3, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 21,
+      "commonErrors": "高達 55.3% 學生（21/38）誤選「沙漠景觀」，忽略澳洲內陸廣袤乾旱（如艾爾斯岩/維多利亞大沙漠）。",
+      "revisionTips": "加強大洋洲地理對比：澳洲（珊瑚礁、沙漠、雨林）vs 新西蘭（峽灣、冰川、地熱）。"
+    },
+    {
+      "id": "MC-21", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M3 國家與法定貨幣",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.76, "pct": 76.3, "pbis": null,
+      "prompt": "哪個國家和法定貨幣單位的組合不正確？",
+      "answer": "A",
+      "keyPoints": "瑞士非歐元區，法定貨幣是「瑞士法郎 (CHF)」。",
+      "options": { "A": "瑞士–歐元", "B": "巴西–雷亞爾", "C": "馬來西亞–令吉", "D": "智利–披索" },
+      "counts": { "A": 29, "B": 3, "C": 0, "D": 6, "Blank": 0 },
+      "topDistractor": "D", "topDistractorCount": 6,
+      "commonErrors": "大多數學生正確，少數不熟智利貨幣。",
+      "revisionTips": "溫習歐洲非歐元國家（瑞士、英國、北歐等）。"
+    },
+    {
+      "id": "MC-22", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M3 跨洲樞紐國家",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.42, "pct": 42.1, "pbis": null,
+      "prompt": "哪個國家橫跨歐、亞兩大洲，其最大城市連接東西方文化？",
+      "answer": "D",
+      "keyPoints": "土耳其（伊斯坦堡橫跨博斯普魯斯海峽，連接歐亞）。",
+      "options": { "A": "希臘", "B": "埃及", "C": "摩洛哥", "D": "土耳其" },
+      "counts": { "A": 4, "B": 9, "C": 9, "D": 16, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 9,
+      "commonErrors": "學生將埃及（亞非）、摩洛哥（非，鄰歐）與土耳其（歐亞）混淆，合計 18 人誤選 B/C。",
+      "revisionTips": "以地圖標記三大洲際交界：土耳其（歐亞）、埃及（亞非）、西班牙/摩洛哥（歐非海峽）。"
+    },
+    {
+      "id": "MC-23", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M3 氣候區判讀",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.68, "pct": 68.4, "pbis": null,
+      "prompt": "日間 38°C、深夜驟降至 5°C、全年極少下雨，屬哪種氣候區？",
+      "answer": "D",
+      "keyPoints": "晝夜溫差極大且少雨是典型熱帶沙漠氣候特徵。",
+      "options": { "A": "熱帶雨林氣候", "B": "溫帶海洋性氣候", "C": "地中海氣候", "D": "熱帶沙漠氣候" },
+      "counts": { "A": 1, "B": 7, "C": 4, "D": 26, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 7,
+      "commonErrors": "約三成學生未掌握溫帶海洋性氣候特徵（溫差小、全年多雨）。",
+      "revisionTips": "重溫主要氣候區特徵（溫差＋雨量季節分佈）。"
+    },
+    {
+      "id": "MC-24", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M3 南美旅遊路線",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.42, "pct": 42.1, "pbis": null,
+      "prompt": "規劃南美行程若「由北向南」依序遊覽，哪條路線最順暢？",
+      "answer": "B",
+      "keyPoints": "秘魯馬丘比丘（約13°S）→ 玻利維亞天空之鏡（約20°S）→ 阿根廷大冰川（約50°S）。",
+      "options": { "A": "里約→馬丘比丘→復活節島", "B": "馬丘比丘→天空之鏡→大冰川", "C": "布宜諾斯艾利斯→利馬→波哥大", "D": "聖地牙哥→拉巴斯→庫斯科" },
+      "counts": { "A": 13, "B": 16, "C": 5, "D": 4, "Blank": 0 },
+      "topDistractor": "A", "topDistractorCount": 13,
+      "commonErrors": "34.2% 學生（13/38）誤選 A，忽略巴西里約（23°S）其實比秘魯馬丘比丘更南，且復活節島遠在太平洋。",
+      "revisionTips": "強化南美洲主要景點的緯度相對位置（北→南）。"
+    },
+    {
+      "id": "MC-25", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M3 全球海洋與航線",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.45, "pct": 44.7, "pbis": null,
+      "prompt": "航機於東京與洛杉磯之間直航飛行時，會飛越哪一個海洋？",
+      "answer": "D",
+      "keyPoints": "東京與洛杉磯分處太平洋東西兩岸。",
+      "options": { "A": "大西洋", "B": "印度洋", "C": "北冰洋", "D": "太平洋" },
+      "counts": { "A": 16, "B": 3, "C": 2, "D": 17, "Blank": 0 },
+      "topDistractor": "A", "topDistractorCount": 16,
+      "commonErrors": "42.1% 學生（16/38）竟將太平洋誤記為大西洋，基礎世界地理嚴重薄弱。",
+      "revisionTips": "必須加強四大洋與主要東西岸城市的世界地圖基礎定位。"
+    },
+    {
+      "id": "MC-26", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M5 香港旅遊藍圖2.0",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.92, "pct": 92.1, "pbis": null,
+      "prompt": "哪項不屬於《香港旅遊業發展藍圖 2.0》提出的四大策略？",
+      "answer": "D",
+      "keyPoints": "「發展成亞洲最大的購物及主題樂園中心」非四大策略之一。",
+      "options": { "A": "發展本港及國際特色產品", "B": "開拓多元客源及高增值旅客", "C": "推動無處不旅遊及智慧旅遊", "D": "亞洲最大購物及主題樂園中心" },
+      "counts": { "A": 1, "B": 1, "C": 1, "D": 35, "Blank": 0 },
+      "topDistractor": "A", "topDistractorCount": 1,
+      "commonErrors": "對時事政策重點掌握甚佳（92.1%）。",
+      "revisionTips": "無需特別補強。"
+    },
+    {
+      "id": "MC-27", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M5 藍圖2.0 +旅遊",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.97, "pct": 97.4, "pbis": null,
+      "prompt": "哪組例子最能對應「文化+旅遊 / 體育+旅遊 / 生態+旅遊」？",
+      "answer": "B",
+      "keyPoints": "西九文化區展覽（文化）、啟德體育園盛事（體育）、印洲塘跳島遊（生態）。",
+      "options": { "A": "體育/文化/生態錯配", "B": "西九/啟德/印洲塘", "C": "生態/文化/體育錯配", "D": "文化/生態/體育錯配" },
+      "counts": { "A": 0, "B": 37, "C": 1, "D": 0, "Blank": 0 },
+      "topDistractor": "C", "topDistractorCount": 1,
+      "commonErrors": "全卷答對率最高（97.4%）。",
+      "revisionTips": "無需特別補強。"
+    },
+    {
+      "id": "MC-28", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M5 藍圖2.0 生態熱點",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.92, "pct": 92.1, "pbis": null,
+      "prompt": "哪些地區被列為重點發展的生態及海島旅遊熱點？（複合選項）",
+      "answer": "A",
+      "keyPoints": "(1) 印洲塘及吉澳一帶、(2) 南大嶼山生態康樂走廊。",
+      "options": { "A": "只有(1)及(2)", "B": "只有(1)及(3)", "C": "只有(2)及(4)", "D": "只有(3)及(4)" },
+      "counts": { "A": 35, "B": 2, "C": 0, "D": 1, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 2,
+      "commonErrors": "表現極佳（92.1%）。",
+      "revisionTips": "無需特別補強。"
+    },
+    {
+      "id": "MC-29", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M5 訪港客源統計",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.53, "pct": 52.6, "pbis": null,
+      "prompt": "2025年9月統計（不含內地及澳門），香港最主要的短途市場來源地？",
+      "answer": "A",
+      "keyPoints": "台灣為最主要短途地區市場來源地（不含內地及澳門）。",
+      "options": { "A": "台灣", "B": "日本", "C": "南韓", "D": "印尼" },
+      "counts": { "A": 20, "B": 9, "C": 2, "D": 7, "Blank": 0 },
+      "topDistractor": "B", "topDistractorCount": 9,
+      "commonErrors": "近半數學生誤選日本或印尼，對最新旅發局客源排名不熟。",
+      "revisionTips": "定時更新 M5 最新一年訪港旅客統計（短途/長途首 3 位）。"
+    },
+    {
+      "id": "MC-30", "paper": "卷一", "section": "甲部 MC", "type": "MC", "topic": "M5 訪港客源統計",
+      "maxMark": 1, "attempts": 38, "avgMark": 0.11, "pct": 10.5, "pbis": 0.239,
+      "prompt": "2025年9月統計（不含內地及澳門），香港最主要的長途市場來源地？",
+      "answer": "A",
+      "keyPoints": "美國為香港最主要長途地區市場來源地。",
+      "options": { "A": "美國", "B": "加拿大", "C": "英國", "D": "法國" },
+      "counts": { "A": 4, "B": 2, "C": 23, "D": 9, "Blank": 0 },
+      "topDistractor": "C", "topDistractorCount": 23,
+      "commonErrors": "全卷最弱一題！僅 4 人（10.5%）答對；60.5% 誤選英國、23.7% 誤選法國，顯示學生受歷史印象影響而忽略美國為長期首位長途市場。",
+      "revisionTips": "必溫重點：以圖表對比 2025 年香港最新短途（台灣）與長途（美國）首位客源。"
+    },
+    {
+      "id": "DBQ-Q1", "paper": "卷一", "section": "乙部 DBQ", "type": "DBQ", "topic": "M1/M2/M3 住宿類型、房價、Hudman 動機、景點功能",
+      "maxMark": 10, "attempts": 38, "avgMark": 5.21, "pct": 52.1,
+      "prompt": "以酒店X（灣仔12房戰前唐樓）與酒店Y（尖沙咀350房商務大樓）及「舊城區深度遊」旅行團Z分析：(a)住宿類型(2分) (b)房價較高原因(2分) (c)Hudman 三個旅遊動機(3分) (d)景點分類(1分)及兩項功能(2分)。",
+      "answer": "評改重點：(a) X=精品酒店、Y=商務/全套服務式酒店；(b) 景觀/地理位置（維港景/尖沙咀）＋設施成本較高；(c) 好奇心、宗教信仰及精神審美、快樂；(d)(i) 人工/文化景點；(d)(ii) 旅遊套票、經濟發展/振興地區。",
+      "commonErrors": "答題時常只引述資料而未扣緊理論名稱（如 Hudman 的「宗教信仰及精神審美」常只寫文化或欣賞）；(b) 未能明確指出「設施多→成本支出高」及「景觀佳→需求高供應少」的經濟邏輯。",
+      "revisionTips": "熟記理論標準術語（Hudman 動機名稱、景點功能），並運用「論點＋理論解釋＋資料例證」三步曲作答。"
+    },
+    {
+      "id": "DBQ-Q2", "paper": "卷一", "section": "乙部 DBQ", "type": "DBQ", "topic": "M1/M2 MICE、Maslow 需要層次、高級餐廳、政府角色",
+      "maxMark": 10, "attempts": 38, "avgMark": 4.89, "pct": 48.9,
+      "prompt": "以跨國科技企業 180 名工程師兩日生態度假村活動分析：(a) MICE 兩個元素(2分) (b) Maslow 兩項需求（生理除外）(2分) (c) 餐廳X類別(1分)及餐單特徵(2分) (d) 政府吸引 MICE 旅客三個角色(3分)。",
+      "answer": "評改重點：(a) 會議＋獎勵旅遊；(b) 社交需要（團隊挑戰賽/晚宴）＋尊重需要（傑出工程師/頒獎儀式）；(c)(i) 高級餐廳；(c)(ii) 自選餐單、飲品餐單分開、即點即煮、高質食材、定價高等；(d) 計劃及促進、推廣旅遊業、管制及監察。",
+      "commonErrors": "Maslow 需要層次常忽略題目「描述＋例證」雙重指令；餐廳X特徵答得太泛（只寫「食物好食/貴」而非餐單結構特徵）；政府角色未對應資料中的例子。",
+      "revisionTips": "重溫 M2「高級餐廳餐單 6 大特徵」及 M1「政府五大角色」標準定義，留意每分均須配對資料例證。"
+    },
+    {
+      "id": "P2-Q1a", "paper": "卷二", "section": "論述題 Q1", "type": "Essay", "topic": "M1 旅遊業整合模式外在因素 × 銀髮旅遊",
+      "maxMark": 10, "attempts": 21, "avgMark": 4.48, "pct": 44.8,
+      "prompt": "根據旅遊業整合模式，描述五項推動旅遊業發展的外在因素，並說明每項對「銀髮旅遊」的影響。（10分）",
+      "answer": "政治（簽證寬緊）、環境（可持續/低碳康養）、社會（治安/醫療/包容）、文化（歷史文化遺產）、經濟（負擔能力/匯率）五項定義＋銀髮族情境影響。",
+      "commonErrors": "漏答部分外在因素或誤寫成「推動/拉動因素」；說明與「銀髮族」特徵（退休金、健康安全、時間充裕）連結不夠具體。",
+      "revisionTips": "背誦旅遊業整合模式「PESTEL/政經社文環」五項標準外在因素框架。"
+    },
+    {
+      "id": "P2-Q1b", "paper": "卷二", "section": "論述題 Q1", "type": "Essay", "topic": "M4 顧客流程 × 銀髮旅客服務",
+      "maxMark": 8, "attempts": 21, "avgMark": 3.67, "pct": 45.9,
+      "prompt": "就顧客流程的每個階段（抵埗前、抵埗、入住、離開），提出兩項本地酒店服務銀髮旅客的不同措施。（8分）",
+      "answer": "抵埗前（大字預訂/電話專線、收集無障礙需求）、抵埗（坐式入住、協助行李與設施介紹）、入住（防滑扶手/夜燈、健康餐單）、離開（延遲退房、無障礙專車託運）。",
+      "commonErrors": "階段混淆（如把接駁巴士或行李協助錯放階段）；措施過於空泛（如只寫「服務好態度」或「給予優惠」）。",
+      "revisionTips": "按「抵埗前→抵埗→入住→離開」四階段繪製酒店顧客流程檢核表。"
+    },
+    {
+      "id": "P2-Q1PO", "paper": "卷二", "section": "論述題 Q1", "type": "PO", "topic": "表達與組織（Q1）",
+      "maxMark": 2, "attempts": 21, "avgMark": 0.81, "pct": 40.5,
+      "prompt": "Q1 結構、段落及表達與組織分。（2分）",
+      "answer": "每點獨立成段、善用主題句、緊扣「銀髮旅遊」情境及使用標準術語。",
+      "commonErrors": "部分答案流於列點式或欠缺總結與轉折。",
+      "revisionTips": "論述題作答時維持「PEEL 結構」（觀點→解釋→例證→扣題）。"
+    },
+    {
+      "id": "P2-Q2a", "paper": "卷二", "section": "論述題 Q2", "type": "Essay", "topic": "M2 餐單規劃四類考慮因素",
+      "maxMark": 8, "attempts": 35, "avgMark": 4.91, "pct": 61.4,
+      "prompt": "根據餐單規劃四類考慮因素，就每類指出「香港美酒佳餚巡禮」參展商的一項考慮因素並舉例解釋。（8分）",
+      "answer": "顧客（客群口味/清真/素食）、食物（成本與售價/Tapas小份量）、營運（攤位廚房空間與電力設備限制）、市場（同行競爭/會場限定創意）。",
+      "commonErrors": "卷二最高分選答題（35人選答），表現相對理想；少數學生忽略「臨時戶外攤位」對營運設備的獨特限制。",
+      "revisionTips": "作答營運因素時必須扣緊處境（戶外攤位/中央廚房預製）。"
+    },
+    {
+      "id": "P2-Q2b", "paper": "卷二", "section": "論述題 Q2", "type": "Essay", "topic": "M1 五種旅遊承載力",
+      "maxMark": 10, "attempts": 35, "avgMark": 4.69, "pct": 46.9,
+      "prompt": "指出並描述舉辦「香港美酒佳餚巡禮」可能超負荷的五種承載力，解釋影響對社區是否屬永久性。（10分）",
+      "answer": "空間、環境（可能部分永久）、心理、經濟、社會文化五種承載力定義＋明確判定「是否屬永久性」及理據。",
+      "commonErrors": "不少學生漏答題目下半部要求——未明確表態及解釋影響「是否屬永久性」，因而痛失分數。",
+      "revisionTips": "動筆前圈出題目所有指令動詞（描述＋解釋是否永久性）。"
+    },
+    {
+      "id": "P2-Q2PO", "paper": "卷二", "section": "論述題 Q2", "type": "PO", "topic": "表達與組織（Q2）",
+      "maxMark": 2, "attempts": 35, "avgMark": 1.09, "pct": 54.5,
+      "prompt": "Q2 結構、段落及表達與組織分。（2分）",
+      "answer": "段落清晰、承載力名稱準確、每段均有永久性判斷。",
+      "commonErrors": "卷二 PO 表現最佳一題（54.5%），唯部分卷子未區分「暫時」與「永久」論證。",
+      "revisionTips": "每項論點結尾加上扣題句強化組織分。"
+    },
+    {
+      "id": "P2-Q3a", "paper": "卷二", "section": "論述題 Q3", "type": "Essay", "topic": "M1 旅遊產品五項特性 × 離島體驗",
+      "maxMark": 10, "attempts": 12, "avgMark": 4.50, "pct": 45.0,
+      "prompt": "描述旅遊產品的五項特性，並建議香港離島於每項可採取改善旅客體驗的策略。（10分）",
+      "answer": "無形性（VR/網站預覽）、差異性（標準培訓/路線多樣化）、互補性（交通公廁住宿配合）、不可分離性（QR導賞/線上預約）、所有權不可轉移（文創手信/打卡）。",
+      "commonErrors": "學生常混淆「無形性」與「不可擁有性」，或建議的策略與特性本身對不上。",
+      "revisionTips": "用「痛點→針對性策略」方式記住旅遊產品五大特性。"
+    },
+    {
+      "id": "P2-Q3b", "paper": "卷二", "section": "論述題 Q3", "type": "Essay", "topic": "M2 酒店營運模式比較（獨立 vs 特許經營）",
+      "maxMark": 8, "attempts": 12, "avgMark": 1.75, "pct": 21.9,
+      "prompt": "從離島民宿角度，指出獨立擁有經營與特許經營的四個相異之處，並解釋為何獨立經營更合適。（8分）",
+      "answer": "營運自由度與獨特性、加盟與管理費用負擔、規模與定價靈活性、社區連繫與供應鏈自主性；全部須雙向對比＋扣合離島情境（淡旺季/無車/村屋）。",
+      "commonErrors": "全卷論述題倒數第二弱（僅 21.9%）！多數學生只單向寫「獨立經營好處」，沒有做到「相異之處的雙向比較」，亦欠缺對特許經營制度（加盟費、統一採購、標準化）的認知。",
+      "revisionTips": "比較題必須使用對比結構「在獨立經營下……；相反在特許經營下……；因此離島更合適因為……」。"
+    },
+    {
+      "id": "P2-Q3PO", "paper": "卷二", "section": "論述題 Q3", "type": "PO", "topic": "表達與組織（Q3）",
+      "maxMark": 2, "attempts": 12, "avgMark": 0.42, "pct": 21.0,
+      "prompt": "Q3 結構、段落及表達與組織分。（2分）",
+      "answer": "雙向對比框架清晰、分點明確。",
+      "commonErrors": "因 (b) 部分嚴重偏離比較要求，連帶拖累組織分（僅 0.42/2）。",
+      "revisionTips": "選答前先確認自己熟悉 (a) 與 (b) 兩部分概念，避免半途偏題。"
+    },
+    {
+      "id": "P2-Q4a", "paper": "卷二", "section": "論述題 Q4", "type": "Essay", "topic": "M2 餐飲環境氣氛五個感官因素 × 身心靈旅遊",
+      "maxMark": 10, "attempts": 26, "avgMark": 6.12, "pct": 61.2,
+      "prompt": "描述影響餐飲場所環境氣氛的五個感官因素，並各提兩個建議吸引身心靈旅遊旅客。（10分）",
+      "answer": "視覺（自然光/大地色/綠植）、觸覺（天然材質/寬敞座位）、聽覺（輕音樂/隔音）、嗅覺（草本香薰/抽風）、溫度（23-25°C恆溫/半戶外自然風）。",
+      "commonErrors": "表現頗佳（61.2%）；少數失分於「觸覺」誤寫食物口感，或每個因素只寫了一個建議而非兩個。",
+      "revisionTips": "注意題目數值要求（「分別提出兩個建議」），且餐飲氣氛的觸覺指家具/餐具/座位舒適度。"
+    },
+    {
+      "id": "P2-Q4b", "paper": "卷二", "section": "論述題 Q4", "type": "Essay", "topic": "M1 蒲樂（Plog）探奇型遊客特點",
+      "maxMark": 8, "attempts": 27, "avgMark": 1.44, "pct": 18.0,
+      "prompt": "指出並描述蒲樂（Plog）探奇型遊客的四個特點，並解釋為何他們喜愛身心靈旅遊。（8分）",
+      "answer": "喜歡未開發小眾目的地、自由度高非標準化行程、積極與當地人互動並擁抱多元文化、追求豐富精神層面及自我挑戰。",
+      "commonErrors": "全卷論述題最弱一題（平均僅 1.44/8，得分率 18.0%）！多達 27 人作答但絕大部分對 Plog 理論不熟，甚至將探奇型（Allocentric）與安逸型（Psychocentric）特徵完全混淆或憑常識作答。",
+      "revisionTips": "重點補底：重溫 M1「Plog 心理圖譜」三大類型（安逸型／中間型／探奇型）對比表及典型旅遊行為。"
+    },
+    {
+      "id": "P2-Q4PO", "paper": "卷二", "section": "論述題 Q4", "type": "PO", "topic": "表達與組織（Q4）",
+      "maxMark": 2, "attempts": 26, "avgMark": 0.62, "pct": 31.0,
+      "prompt": "Q4 結構、段落及表達與組織分。（2分）",
+      "answer": "感官因素與探奇型特點對應身心靈旅遊「慢活、內在修復」主題。",
+      "commonErrors": "(b) 部分概念錯誤及欠缺論證導致組織分偏低。",
+      "revisionTips": "選答 4 題者多受 (a) 易寫吸引，但宜先評估是否掌握 (b) 理論才決定選題。"
+    },
+    {
+      "id": "P2-Q5a", "paper": "卷二", "section": "論述題 Q5", "type": "Essay", "topic": "M1 政府四個主要角色 × 熊貓旅遊",
+      "maxMark": 8, "attempts": 13, "avgMark": 3.69, "pct": 46.1,
+      "prompt": "描述政府在旅遊業發展的四個主要角色，並各建議一項推廣「熊貓旅遊」措施。（8分）",
+      "answer": "計劃及促進（熊貓經濟藍圖/套票）、管制及監察（人流預約/打擊假貨炒票）、宣傳及推廣（海外社交平台/KOL/裝置）、研究及策劃（市場研究/文創體驗館）。",
+      "commonErrors": "角色描述與措施常混為一談（如只寫措施未寫出角色定義），部分把「宣傳推廣」與「計劃促進」混淆。",
+      "revisionTips": "重溫政府角色標準定義，確保每一段同時含「角色定義 + 熊貓措施」。"
+    },
+    {
+      "id": "P2-Q5b", "paper": "卷二", "section": "論述題 Q5", "type": "Essay", "topic": "M2 旅發局酒店評級系統五個指標",
+      "maxMark": 10, "attempts": 12, "avgMark": 2.92, "pct": 29.2,
+      "prompt": "就香港旅發局酒店評級系統五個指標，比較主題公園酒店與旺角中價酒店，並說明哪間更能吸引獎勵旅遊企業。（10分）",
+      "answer": "五個指標：設施、地點、職員與客房比例、實際房租、商務組合。須逐項比較兩間酒店並得出選擇「主題公園酒店」之論證。",
+      "commonErrors": "全卷論述題第三弱（29.2%）：多數學生背不出官方五個指標（常自行杜撰「衛生」「星級」「景觀」「食物」等錯誤指標），導致嚴重失分。",
+      "revisionTips": "必背核心知識：香港旅發局酒店評級系統 5 大指標（設、地、職、租、商）及分數權重邏輯。"
+    },
+    {
+      "id": "P2-Q5PO", "paper": "卷二", "section": "論述題 Q5", "type": "PO", "topic": "表達與組織（Q5）",
+      "maxMark": 2, "attempts": 12, "avgMark": 0.67, "pct": 33.5,
+      "prompt": "Q5 結構、段落及表達與組織分。（2分）",
+      "answer": "逐項雙向比較＋明確結論。",
+      "commonErrors": "因指標記憶不全，影響段落邏輯與完整性。",
+      "revisionTips": "比較評估題在結尾必須加入綜合總結段。"
+    }
+  ]
+}
+</script>
+<script>
+const DATA = JSON.parse(document.getElementById('examData').textContent);
+const { meta, summary, items } = DATA;
+
+document.getElementById('pageTitle').textContent = meta.title;
+document.getElementById('pageSub').textContent = `${meta.school}｜考試日期：${meta.examDate}｜總人數 n = ${summary.nTotal}（全級匿名統計）`;
+document.getElementById('privacyFooter').textContent = `隱私保護聲明：${meta.privacyNote}`;
+
+function levelClass(pct) {
+  if (pct >= 70) return 'good';
+  if (pct >= 50) return 'warn';
+  return 'low';
+}
+
+// KPI cards
+const kpis = [
+  { label: '應考總人數', val: `${summary.nTotal} 人`, sub: 'X2：19 人｜X3：19 人', cls: '' },
+  { label: '全級總分平均', val: `${summary.avgTotal.toFixed(2)}%`, sub: `最高 ${summary.maxTotal}%｜最低 ${summary.minTotal}%`, cls: 'accent-blue' },
+  { label: '合格率 (≥40%)', val: `${summary.passRate40}%`, sub: `≥30%（Lv2+）：${summary.passRate30}%`, cls: 'accent-green' },
+  { label: '甲部 MC 平均', val: `${summary.sections[0].pct}%`, sub: `${summary.sections[0].avg} / ${summary.sections[0].max} 分`, cls: 'accent-green' },
+  { label: '乙部 DBQ 平均', val: `${summary.sections[1].pct}%`, sub: `${summary.sections[1].avg} / ${summary.sections[1].max} 分`, cls: 'accent-amber' },
+  { label: '卷二論述平均', val: `${summary.sections[3].pct}%`, sub: `${summary.sections[3].avg} / ${summary.sections[3].max} 分`, cls: 'accent-red' }
+];
+document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+  <div class="kpi ${k.cls} fade-in">
+    <div class="label">${k.label}</div>
+    <div class="val">${k.val}</div>
+    <div class="sub">${k.sub}</div>
+  </div>
+`).join('');
+
+// Section bars
+document.getElementById('sectionBars').innerHTML = summary.sections.map(s => `
+  <div class="bar-row">
+    <div class="bar-head"><span>${s.name}</span><span>${s.avg} / ${s.max}（${s.pct}%）</span></div>
+    <div class="bar-track"><div class="bar-fill ${levelClass(s.pct)}" data-w="${s.pct}%"></div></div>
+  </div>
+`).join('');
+
+// Group compare table
+document.getElementById('groupTable').innerHTML = `
+  <thead><tr><th>組別</th><th>人數</th><th>總分平均</th><th>MC%</th><th>DBQ%</th><th>卷二%</th><th>最高/最低</th></tr></thead>
+  <tbody>
+    ${summary.groups.map(g => `
+      <tr>
+        <td><strong>${g.name}</strong></td>
+        <td>${g.n}</td>
+        <td><strong>${g.avgTotal.toFixed(2)}%</strong></td>
+        <td>${g.mcPct}%</td>
+        <td>${g.dbqPct}%</td>
+        <td>${g.p2Pct}%</td>
+        <td>${g.maxTotal} / ${g.minTotal}</td>
+      </tr>
+    `).join('')}
+  </tbody>
+`;
+
+// Histograms
+function renderHist(elId, data, isGrade) {
+  const max = Math.max(...data.map(d => d.count), 1);
+  document.getElementById(elId).innerHTML = data.map(d => `
+    <div class="hist-col">
+      <div class="hist-num">${d.count}</div>
+      <div class="hist-bar ${isGrade ? 'grade' : ''}" data-h="${Math.round((d.count / max) * 100)}%" style="height:2px"></div>
+      <div class="hist-lbl">${d.label}</div>
+    </div>
+  `).join('');
+}
+renderHist('bandHist', summary.bands, false);
+renderHist('gradeHist', summary.grades, true);
+
+// Weakest Top 3 (overall across all items)
+const top3Weak = [...items].sort((a, b) => a.pct - b.pct).slice(0, 3);
+document.getElementById('weakGrid').innerHTML = top3Weak.map((q, idx) => `
+  <div class="alert-card">
+    <div class="qid">NO.${idx + 1} · ${q.id}（${q.section}）</div>
+    <div class="rate">${q.pct}%</div>
+    <div class="desc"><strong>${q.topic}</strong><br>${q.commonErrors}</div>
+  </div>
+`).join('');
+
+// Filter & render questions
+let activeType = 'ALL';
+let onlyLow = false;
+
+function typeBadge(type) {
+  const map = { MC: 'mc', DBQ: 'dbq', Essay: 'essay', PO: 'po' };
+  const lbl = { MC: 'MC', DBQ: 'DBQ', Essay: '論述題', PO: 'PO' };
+  return `<span class="tag ${map[type] || ''}">${lbl[type] || type}</span>`;
+}
+
+function renderQuestions() {
+  const sortMode = document.getElementById('sortSelect').value;
+  const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+  let filtered = items.filter(q => {
+    if (activeType !== 'ALL' && q.type !== activeType) return false;
+    if (onlyLow && q.pct >= 50) return false;
+    if (kw) {
+      const hay = `${q.id} ${q.topic} ${q.prompt} ${q.answer} ${q.commonErrors} ${q.revisionTips}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  if (sortMode === 'asc') filtered.sort((a, b) => a.pct - b.pct);
+  else if (sortMode === 'desc') filtered.sort((a, b) => b.pct - a.pct);
+
+  document.getElementById('shownCount').textContent = filtered.length;
+
+  const list = document.getElementById('qList');
+  if (!filtered.length) {
+    list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:32px">找不到符合條件的題目。</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(q => {
+    const cls = levelClass(q.pct);
+    const statLabel = q.type === 'MC'
+      ? `答對率 ${q.pct}%（${Math.round(q.avgMark * q.attempts)}/${q.attempts} 人）`
+      : `均分 ${q.avgMark}/${q.maxMark}（${q.pct}% · n=${q.attempts}）`;
+
+    let mcHtml = '';
+    if (q.type === 'MC' && q.counts) {
+      const total = q.attempts || 1;
+      mcHtml = `<div class="opt-grid">` + ['A', 'B', 'C', 'D'].map(opt => {
+        const cnt = q.counts[opt] || 0;
+        const pct = ((cnt / total) * 100).toFixed(1);
+        const isCorrect = opt === q.answer;
+        const isDist = !isCorrect && opt === q.topDistractor && cnt > 0;
+        const clsOpt = isCorrect ? 'correct' : (isDist ? 'distractor' : '');
+        const flag = isCorrect ? '<span class="opt-flag">✓ 正解</span>' : (isDist ? '<span class="opt-flag">⚠ 最大誘答</span>' : '');
+        const text = (q.options && q.options[opt]) ? q.options[opt] : '';
+        return `
+          <div class="opt-item ${clsOpt}">
+            <div class="opt-line"><span>${opt}. ${text} ${flag}</span><span>${cnt}人 (${pct}%)</span></div>
+            <div class="opt-bar-bg"><div class="opt-bar-fg" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('') + `</div>` + (q.counts.Blank ? `<div style="font-size:12px;color:var(--muted);margin-bottom:8px">未作答 / 空白：${q.counts.Blank} 人</div>` : '');
+    }
+
+    const ansLabel = q.type === 'MC' ? `<strong>正解 ${q.answer} 解析：</strong>${q.keyPoints}` : `<strong>評改得分點：</strong>${q.answer}`;
+
+    return `
+      <article class="q-card">
+        <div class="q-top">
+          <div class="q-tags">
+            <span class="tag id">${q.id}</span>
+            ${typeBadge(q.type)}
+            <span class="tag topic">${q.topic}</span>
+            <span class="tag">${q.maxMark} 分</span>
+          </div>
+          <span class="score-pill ${cls}">${statLabel}</span>
+        </div>
+        <div class="q-prompt">${q.prompt}</div>
+        ${mcHtml}
+        <div class="q-detail">
+          <div>${ansLabel}</div>
+          <div><strong>常見失分點：</strong>${q.commonErrors}</div>
+          <div class="tip"><strong>溫習建議：</strong>${q.revisionTips}</div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+document.querySelectorAll('.chip-btn[data-type]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.chip-btn[data-type]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeType = btn.dataset.type;
+    renderQuestions();
+  });
+});
+
+document.getElementById('onlyLowBtn').addEventListener('click', e => {
+  onlyLow = !onlyLow;
+  e.currentTarget.classList.toggle('active', onlyLow);
+  renderQuestions();
+});
+document.getElementById('sortSelect').addEventListener('change', renderQuestions);
+document.getElementById('searchInput').addEventListener('input', renderQuestions);
+
+// Manual notes & sources
+document.getElementById('manualNotes').innerHTML = meta.manualCheckNotes.map(n => `<li>${n}</li>`).join('');
+document.getElementById('sourceList').innerHTML = meta.dataSources.map(s => `<li><code>${s}</code></li>`).join('');
+
+// Initial render & animations
+renderQuestions();
+requestAnimationFrame(() => {
+  document.querySelectorAll('.bar-fill').forEach(el => { el.style.width = el.dataset.w; });
+  document.querySelectorAll('.hist-bar').forEach(el => { el.style.height = el.dataset.h; });
+});
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('show'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
